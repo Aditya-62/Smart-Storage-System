@@ -1,0 +1,4 @@
+node_modules/
+.env
+smart-storage-backend/uploads/
+smart-storage-frontend/build/

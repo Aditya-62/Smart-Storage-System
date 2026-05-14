@@ -1,11 +1,20 @@
 const express = require("express");
 const cors = require("cors");
+const session = require("express-session");
+const passport = require("./config/passport");
 require("dotenv").config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 app.use(express.json());
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+}));
+app.use(passport.initialize());
+app.use(passport.session());
 
 // Routes
 app.use("/api/files", require("./routes/file"));
